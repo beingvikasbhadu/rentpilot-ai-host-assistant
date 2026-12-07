@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentPilot · AI host assistant demo</title>
+<meta name="description" content="Demo of a 24/7 AI messaging assistant for car rental hosts: multilingual replies, Telegram approvals, scheduled messages, crash recovery. Simulated data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">R</span><div><b>RentPilot</b><small>AI host assistant · demo with simulated guests</small></div></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="controls">
+    <button type="button" class="btn ghost" data-control="pause" id="btn-pause">Pause</button>
+    <button type="button" class="btn ghost" data-control="crash" title="Kill the assistant and watch the watchdog bring it back">Simulate crash</button>
+    <button type="button" class="btn ghost" data-control="skip" title="Move the demo clock forward to trigger scheduled messages">Skip ahead 6 h</button>
+    <button type="button" class="btn ghost" data-control="reset">Reset</button>
+  </div>
+</header>
+
+<section class="intro">
+  <ol>
+    <li><b>1</b>Send a guest message in any of 5 languages <span>(right)</span></li>
+    <li><b>2</b>Routine questions are answered automatically</li>
+    <li><b>3</b>Damage, money or extensions go to your phone for approval</li>
+    <li><b>4</b>Crash it or skip ahead and watch what happens</li>
+  </ol>
+</section>
+
+<main class="layout">
+  <section class="panel dash">
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div id="view" class="view"></div>
+  </section>
+
+  <aside class="rail">
+    <section class="panel guest" id="guest"></section>
+    <figure class="phone-wrap">
+      <div class="phone"><div class="tg" id="tg"></div></div>
+      <figcaption>Your iPhone · Telegram</figcaption>
+    </figure>
+  </aside>
+</main>
+
+<footer class="foot">
+  Demo with simulated guests, trips and messages. Each visitor gets a private sandbox that resets after 2 hours of inactivity.
+  <a href="https://github.com/beingvikasbhadu/rentpilot-ai-host-assistant" target="_blank" rel="noopener">Source code</a>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
